@@ -51,13 +51,13 @@ redirect_from:
   <p class="project-title"><strong>Sparse Matrix-Vector Multiplication (SpMV) Optimization</strong> <em>(HYPERF follow-up)</em></p>
   <ul class="project-details">
     <li>Profiled an SpMV optimization that groups matrix rows with similar numbers of nonzero elements to improve load balancing.</li>
-    <li>Developed an ML-based selector using XGBoost to predict when the optimization is beneficial and C5.0 to recommend promising tuning configurations.</li>
-    <li>Integrated the predictions into HYPERF v2's autotuning sampler, <strong>reducing tuning trials by 60% (570 &rarr; 230)</strong> while achieving <strong>performance within 5% of the best configuration</strong>.</li>
+    <li>Extended an existing C5.0-based configuration selector with an XGBoost stage to predict whether row grouping is beneficial.</li>
+    <li>Integrated the selector's output probabilities into the autotuning sampler as an ML-based prior, <strong>reducing tuning trials by 60% (570 &rarr; 230)</strong> while reaching <strong>within 5% of the best observed latency</strong>.</li>
   </ul>
 
-  <p class="project-title"><strong>Autotuning Search and Cost Model Analysis</strong> <em>(Ongoing)</em></p>
+  <p class="project-title"><strong>Hierarchical Autotuning Search Optimization</strong> <em>(Ongoing)</em></p>
   <ul class="project-details">
-    <li>Investigating why TVM's autotuner misses high-performing schedules. The analysis focuses on the cost model's predictions for candidate schedules and the role of random exploration.</li>
+    <li>Adapted and implemented a bandit-based sampler that allocates tuning measurements across combinations of algorithm-parameter settings and polyhedral structures.</li>
   </ul>
 
   <h3>Efficient LLM Inference</h3>
@@ -65,8 +65,8 @@ redirect_from:
   <p class="project-title"><strong>Towards Batched Activation Sparsity in LLM Decoding</strong> <em>(Master's Thesis)</em></p>
   <ul class="project-details">
     <li>Investigated whether blocked activation sparsity could be shared across sequences to accelerate batched LLM decoding without compromising model quality.</li>
-    <li>Developed an oracle analysis and <strong>Triton block-sparse GEMM kernels</strong> to evaluate sparsity potential and GPU performance under batching.</li>
-    <li>Found <strong>64% average oracle sparsity</strong> at batch size 16 through independent per-step analysis, corresponding to an estimated <strong>1.6&times; kernel-only speedup</strong> over dense cuBLAS.</li>
+    <li>Developed an oracle analysis and <strong>Triton block-sparse GEMM kernels</strong>. Used Nsight profiling to guide bitmap-based block traversal and Split-K parallelization.</li>
+    <li>Found <strong>64% average oracle sparsity</strong> at batch size 16 through independent per-step analysis. Under oracle-derived sparsity, the kernels achieved a <strong>1.6&times; average kernel-only speedup</strong> over dense cuBLAS.</li>
     <li>Identified a substantial gap between oracle sparsity potential and practical online execution: an online heuristic achieved only 11.5% sparsity with limited quality degradation, and end-to-end decoding throughput reached only 0.59&times; the dense baseline.</li>
   </ul>
 </section>
