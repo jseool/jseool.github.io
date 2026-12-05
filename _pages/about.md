@@ -48,9 +48,9 @@ redirect_from:
     <li>Evaluated HYPERF, an end-to-end autotuning framework, against OpenTuner on PolyBench kernels, demonstrating a <strong>6.0&times; average execution speedup</strong> and <strong>1.2&times; faster tuning convergence</strong>.</li>
   </ul>
 
-  <p class="project-title"><strong>Sparse Matrix-Vector Multiplication (SpMV) Optimization</strong> <em>(HYPERF follow-up)</em></p>
+  <p class="project-title"><strong>Sparse Matrix-Vector Multiplication (SpMV) Optimization</strong></p>
   <ul class="project-details">
-    <li>Profiled an SpMV optimization that groups matrix rows with similar numbers of nonzero elements to improve load balancing.</li>
+    <li>Using matrices from SuiteSparse, profiled an SpMV optimization that groups matrix rows with similar numbers of nonzero elements to improve load balancing.</li>
     <li>Extended an existing C5.0-based configuration selector with an XGBoost stage to predict whether row grouping is beneficial.</li>
     <li>Integrated the selector's output probabilities into the autotuning sampler as an ML-based prior, <strong>reducing tuning trials by 60% (570 &rarr; 230)</strong> while reaching <strong>within 5% of the best observed latency</strong>.</li>
   </ul>
